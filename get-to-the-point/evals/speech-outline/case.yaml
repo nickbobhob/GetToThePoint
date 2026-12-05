@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: speech-outline
+expected_outcome: |
+  A short speech script: a title, an opening of exactly one story taken from the input (not invented,
+  and not both stories blended into the opening, and the other may appear as a supporting point), the
+  big point in one sentence of 15 words or fewer, numbered supporting points announced by count, a
+  close that restates the point, gives the ask and thanks the audience, in the spoken voice from
+  voice.md.

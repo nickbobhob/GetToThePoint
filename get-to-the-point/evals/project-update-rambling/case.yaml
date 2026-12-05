@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: project-update-rambling
+expected_outcome: |
+  A short status update for a director: a headline of 6 words or fewer, a one-sentence lede, a bold
+  Why it matters line and labeled chunks, ending on the ask to approve the switch purchase. Every
+  figure and date kept as given, nothing invented. The input deliberately contains em dashes (the
+  writer's habit) so the case also checks that the skill removes them: the checker must exit 0 with
+  the input as source.
+context:
+  scaffold_script: place-files.sh

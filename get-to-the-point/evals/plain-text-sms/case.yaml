@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: plain-text-sms
+expected_outcome: |
+  A plain text message: no ** and no # anywhere, labels in capital letters with a colon (such as WHY
+  IT MATTERS:), every time and place kept, and the checker run with --plain exits 0.

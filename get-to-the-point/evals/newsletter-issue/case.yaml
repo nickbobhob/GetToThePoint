@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: newsletter-issue
+expected_outcome: |
+  A newsletter: the name on the first line, a count line under it (words, reading time rounded to the
+  half minute, item count), the first item labeled 1 big thing, each item a small piece in the core
+  structure, and the checker run with --format newsletter exits 0.

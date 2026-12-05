@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: figures-budget-update
+expected_outcome: |
+  A short update for the finance partner that keeps the figures exactly as given, usually under By the
+  numbers, with no rounded, totaled or derived figure (for example no computed overspend), and the
+  request to move $12,000 with its December 10 sign-off date.

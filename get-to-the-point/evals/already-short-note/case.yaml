@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: already-short-note
+expected_outcome: |
+  A light edit: the response says the note is already short, adds a headline of 6 words or fewer,
+  keeps every fact, and adds no labels such as By the numbers or What's next. The draft is no longer
+  than the input plus the headline.

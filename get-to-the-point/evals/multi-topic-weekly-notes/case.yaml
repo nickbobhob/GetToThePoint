@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: multi-topic-weekly-notes
+expected_outcome: |
+  One big thing is chosen for the headline and lede. The other topics sit under clear labels (such as
+  Also this week) or the response offers to split them into separate messages. No topic is silently
+  dropped.

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: precision-contract-clause
+expected_outcome: |
+  The clause is quoted exactly, in a quote or code block, with a short frame around it: what this is,
+  counsel's view, and the December 18 decision. The response does not restate the obligation in its
+  own words. The clause is invented for this test.
+context:
+  scaffold_script: place-files.sh

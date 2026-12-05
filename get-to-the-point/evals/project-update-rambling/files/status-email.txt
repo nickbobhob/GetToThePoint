@@ -1,0 +1,17 @@
+Subject: label printer rollout, where things are
+
+Hi all,
+
+Sorry this is long — I wanted to get everything down in one place before the holiday so nobody is chasing me for status next week. So, as most of you know, we've been rolling out the new label printers across the three distribution sites since early October, and honestly it's been a bit of a journey. The short version is that two of the three sites are done and the third is stuck.
+
+The Riverside site went live on October 14 and the Hill Road site went live on November 4. Both are printing about 6,000 labels a day with no real complaints, although Hill Road had a few days of jams in the first week that turned out to be the wrong label stock, which we fixed. Mis-picks caused by unreadable labels at those two sites are down from 41 in September to 9 in November, which I think is the number leadership will care about most.
+
+The third site, Lakeview, is the problem. The printers arrived, but the site's network switches are too old to support the new print server — IT found this during the site survey on November 19. IT says new switches cost 18,500 dollars and take about 3 weeks to arrive once ordered. We don't have that in the rollout budget, which had 7,200 dollars left at the end of November. So I need someone to approve the switch purchase out of the facilities budget, or we wait until the new fiscal year in February.
+
+I also want to flag that if we wait, Lakeview keeps using the old printers through peak season, and the old printers are the ones causing most of the mis-picks. Honestly they're on their last legs. I'd rather not go into peak like that, but it's not my call on the budget. If it gets approved I'll place the order the same day.
+
+Other bits: training for the Lakeview crew is done, so they're ready the day the network is. The vendor has agreed to hold our extended warranty pricing until January 15. And I'm going to be out December 22 through January 2, so the IT lead will cover any questions while I'm gone.
+
+Anyway, I think that's everything — let me know if you need anything else or if I missed something. Appreciate everyone's patience on this one, it's been a long haul.
+
+Thanks

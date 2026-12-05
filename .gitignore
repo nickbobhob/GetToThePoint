@@ -1,0 +1,5 @@
+get-to-the-point-workspace/
+__pycache__/
+*.pyc
+dist/
+.DS_Store

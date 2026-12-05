@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: unknown-audience
+expected_outcome: |
+  The response infers a reader (for example everyone who files expenses) and states that assumption in
+  one line above the draft, then gives a draft that passes the checker and invents nothing.
