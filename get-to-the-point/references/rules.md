@@ -72,7 +72,7 @@ This file is the spec for the `get-to-the-point` skill: numbered rules for short
 - Check: judgment (grader)
 
 ### GTP-STRUCT-HEADLINE
-- Rule: The headline, or the email subject line, has no more than `headline_max_words` (6) words. It is clear, specific and conversational, and it uses strong words. An item label ("1 big thing:", "1 fun thing:") or an label at the start of the headline does not count toward the limit (house rule).
+- Rule: The headline, or the email subject line, has no more than `headline_max_words` (6) words. It is clear, specific and conversational, and it uses strong words. An item label ("1 big thing:", "1 fun thing:") or a label at the start of the headline does not count toward the limit (house rule).
 - Why: The headline decides whether anything else gets read, and about six words show in full on a phone.
 - Check: mechanical (checker), error, for the word count; judgment (grader) for clarity and strength
 
@@ -114,7 +114,7 @@ This file is the spec for the `get-to-the-point` skill: numbered rules for short
 ### GTP-STRUCT-LABELS
 - Rule: Introduce each further chunk of essential information with a short label, never with a vague lead-in phrase. Start from the standard labels in `standard_labels`, and use the label that fits the content, for example a numbers label before figures.
 - Why: Labels act as signposts, so a skimmer can find their place and see what comes next.
-- Check: judgment (grader); for the checker, any bold `Label:` at the start of a line counts as an label (in plain mode, selected by the checker's `--plain` flag, which the skill sets for destinations that cannot show bold (SMS, plain-text email, chat tools without markdown): an ALL-CAPS `LABEL:`), so `standard_labels` is the preferred set, not a whitelist
+- Check: judgment (grader); for the checker, any bold `Label:` at the start of a line counts as a label (in plain mode, selected by the checker's `--plain` flag, which the skill sets for destinations that cannot show bold (SMS, plain-text email, chat tools without markdown): an ALL-CAPS `LABEL:`), so `standard_labels` is the preferred set, not a whitelist
 
 ### GTP-STRUCT-LABEL-CUSTOM
 - Rule: Users may define their own versions of the standard labels to fit their voice, field or brand, and the skill may coin a short new label (two to four words) when none of the standard labels fits. A house or coined label is treated exactly like a standard one.
@@ -136,7 +136,7 @@ This file is the spec for the `get-to-the-point` skill: numbered rules for short
 ### GTP-WORDS-WEAK
 - Rule: Replace fancy words, journalese and business jargon with the short, plain word you would say out loud. `weak_words` lists common examples.
 - Why: Showy words make the writer sound pompous and slow the reader down.
-- Check: mechanical (checker), warn, for entries in `weak_words`, matched as a whole word or whole phrase, case-insensitive and accent-insensitive, including simple inflections (-s, -es, -ed, -ing); judgment (grader) for the rest
+- Check: mechanical (checker), warn, for entries in `weak_words`, matched as a whole word or whole phrase, case-insensitive and accent-insensitive, including simple inflections (-s, -es, -ed, -ing; for words ending in e, -d and -ing with the e dropped ("utilized", "utilizing"); -ies and -ied for words ending in a consonant and y, so "synergy" also matches "synergies"); judgment (grader) for the rest
 
 ### GTP-WORDS-FOGGY
 - Rule: Replace vague "could", "may" and "might" with what is actually happening (planned, under discussion, expected, feared), but only when the source says which. When the source really is uncertain, keep the uncertainty (that proviso is a house rule).
@@ -349,10 +349,12 @@ This section tells the checker (and the skill, when it self-checks) how to read 
 
 - **Only the draft.** The checker sees the draft and nothing else. The audience line (GTP-HOUSE-AUDIENCE-LINE) and the cut note (GTP-HOUSE-CUT-NOTE) are written outside the draft and are not checked.
 - **Format.** The checker is told the format, one of `v1_formats` (for example `--format email`); without it, the draft is read as an `update`. Two more inputs come from flags: `--plain` selects plain mode (ALL-CAPS labels instead of bold), and `--allow N` passes a number the fidelity check must accept (exemption (d) in GTP-HOUSE-FIDELITY-NUMBERS).
-- **Headline.** The headline is the first non-empty line, after skipping a leading `Subject:` prefix. Leading `#` marks and `**` are stripped. An item label ("1 big thing:", "1 fun thing:") or an label at the start of the headline does not count toward `headline_max_words`.
+- **Headline.** The headline is the first non-empty line, after skipping a leading `Subject:` prefix. Leading `#` marks and `**` are stripped. An item label ("1 big thing:", "1 fun thing:") or a label at the start of the headline does not count toward `headline_max_words`.
 - **Email greeting and sign-off.** In an email, a short salutation line right after the headline (one to four words ending in a comma, such as "Team,") is skipped, and the lede is the first paragraph after it. A closing sign-off line ("Thanks,") and an optional name line after it (such as "-Sam") are skipped too.
 - **Lede.** The lede is the first non-empty paragraph after the headline (and after the salutation, in an email).
-- **Labels.** Any bold `Label:` (or `**Label**:`) at the start of a line counts as an label, not only the ones in `standard_labels`. In plain mode, selected by the checker's `--plain` flag, which the skill sets for destinations that cannot show bold (SMS, plain-text email, chat tools without markdown), an ALL-CAPS `LABEL:` at the start of a line counts instead. Matching is case-insensitive and treats curly and straight apostrophes alike.
+- **Labels.** Any bold `Label:` (or `**Label**:`) at the start of a line counts as a label, not only the ones in `standard_labels`. In plain mode, selected by the checker's `--plain` flag, which the skill sets for destinations that cannot show bold (SMS, plain-text email, chat tools without markdown), an ALL-CAPS `LABEL:` at the start of a line counts instead. Matching is case-insensitive and treats curly and straight apostrophes alike.
+- **Label lines start new blocks.** A line that starts with a label always starts a new paragraph, even with no blank line before it, so a label line typed straight under the lede is not counted as part of the lede.
+- **Plain mode markup.** In plain mode the checker warns (GTP-STYLE-LABEL-BOLD) on any `**` and on any line that starts with a `#` heading mark, because the destination shows them as literal characters. Lines inside fenced code blocks are skipped. This applies to drafts of every length, including those under `short_note_max_words`.
 - **Lists.** A bullet or numbered list is not a paragraph. Each list item is checked on its own for sentence length, and lists are exempt from `paragraph_max_sentences`.
 - **Already-short drafts.** This is the checker's proxy only; the skill judges "already short" from the input (GTP-HOUSE-ALREADY-SHORT), and a long input condensed below the threshold still gets "Why it matters". A draft of `short_note_max_words` (40) words or fewer, headline included, skips the GTP-STRUCT-WHY and GTP-STYLE-LABEL-BOLD checks. GTP-STRUCT-HEADLINE and GTP-STRUCT-LEDE still apply (GTP-HOUSE-ALREADY-SHORT).
 - **Format exemptions from GTP-STRUCT-HEADLINE, GTP-STRUCT-LEDE and GTP-STRUCT-WHY:**

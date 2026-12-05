@@ -95,7 +95,7 @@ def split_sentences(text: str) -> list[str]:
 
 
 def split_label(text: str, th: dict, plain: bool):
-    """Return (label or None, rest, well_formed) for a line that starts with an label."""
+    """Return (label or None, rest, well_formed) for a line that starts with a label."""
     t = norm(text.strip())
     m = BOLD_LABEL.match(t)
     if m:
@@ -126,7 +126,7 @@ def headline_words(text: str, th: dict, plain: bool) -> int:
 def build_blocks(lines, th=None, plain=False):
     """Group (lineno, text) pairs into blocks: dicts with kind h/p/list and lines.
 
-    With thresholds given, a line that starts with an label always starts a new
+    With thresholds given, a line that starts with a label always starts a new
     paragraph block, even with no blank line before it."""
     blocks: list[dict] = []
     cur = None
